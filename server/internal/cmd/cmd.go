@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/controller/account"
+	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/controller/rag"
 	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/controller/users"
 	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/logic/middleware"
 	"github.com/gogf/gf/v2/frame/g"
@@ -30,6 +31,12 @@ var (
 							account.NewV1(),
 						)
 					})
+				})
+				s.Group("/api", func(group *ghttp.RouterGroup) {
+					group.Middleware(MiddlewareHandlerResponse, ghttp.MiddlewareCORS)
+					group.Bind(
+						rag.NewV1(),
+					)
 				})
 			})
 			s.Run()
