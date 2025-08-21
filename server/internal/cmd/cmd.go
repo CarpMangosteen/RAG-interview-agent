@@ -3,7 +3,9 @@ package cmd
 import (
 	"context"
 
+	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/controller/account"
 	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/controller/users"
+	"github.com/CarpMangosteen/RAG-interview-agent/server/internal/logic/middleware"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/net/ghttp"
 	"github.com/gogf/gf/v2/os/gcmd"
@@ -22,6 +24,12 @@ var (
 					group.Bind(
 						users.NewV1(),
 					)
+					group.Group("/", func(group *ghttp.RouterGroup) {
+						group.Middleware(middleware.Auth)
+						group.Bind(
+							account.NewV1(),
+						)
+					})
 				})
 			})
 			s.Run()
